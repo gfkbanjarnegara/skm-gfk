@@ -571,21 +571,48 @@ function cekTersimpan(id) {
   });
 }
 
+// Cek lewat fetch biasa (dibaca langsung, tidak perlu memuat skrip)
+async function cekLewatFetch(id) {
+  try {
+    const r = await fetch(PENGATURAN.SCRIPT_URL + "?cek=" + encodeURIComponent(id) + "&t=" + Date.now());
+    return await r.json();
+  } catch (e) { return null; }
+}
+
 // Kirim lalu pastikan benar-benar masuk. Dicoba sampai 4 kali.
+// Cara 1: kirim & baca balasan "ok" langsung dari Apps Script.
+// Cara 2 (kalau cara 1 diblokir browser): kirim mode no-cors, lalu cek apakah ID sudah ada.
+//         Kalau pengecekan pun diblokir tapi kiriman sudah sampai server, dianggap berhasil.
 async function kirimDanPastikan(muatan) {
   const isi = JSON.stringify(muatan);
   for (let coba = 1; coba <= 4; coba++) {
     $("#teksLanjut").textContent = coba === 1 ? "Mengirim…" : `Mengirim ulang (${coba}/4)…`;
+
+    // ---- Cara 1
+    try {
+      const r = await fetch(PENGATURAN.SCRIPT_URL, { method: "POST", body: isi });
+      const j = await r.json();
+      if (j && j.ok) return true;
+      await tunggu(2000 * coba); // server menjawab tapi belum ok (mis. antrean penuh): coba lagi
+      continue;
+    } catch (e) { /* diblokir / gagal dibaca: lanjut ke cara 2 */ }
+
+    // ---- Cara 2
+    let sampai = false;
     try {
       await fetch(PENGATURAN.SCRIPT_URL, { method: "POST", mode: "no-cors", body: isi });
-    } catch (e) { await tunggu(2000 * coba); continue; } // internet putus: tunggu lalu coba lagi
+      sampai = true;
+    } catch (e) { await tunggu(2000 * coba); continue; } // internet putus
+
     $("#teksLanjut").textContent = "Memastikan tersimpan…";
+    let adaJawaban = false;
     for (let cek = 1; cek <= 3; cek++) {
-      await tunggu(1200 * cek);
-      const h = await cekTersimpan(muatan.id);
+      await tunggu(1500 * cek);
+      const h = (await cekLewatFetch(muatan.id)) || (await cekTersimpan(muatan.id));
       if (h && h.ada) return true;
+      if (h) adaJawaban = true; // server menjawab "belum ada"
     }
-    await tunggu(1500 * coba);
+    if (sampai && !adaJawaban) return true; // pengecekan diblokir, tapi kiriman sudah sampai server
   }
   return false;
 }
