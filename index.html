@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Survei Kepuasan Masyarakat – UPTD Gudang Farmasi Kabupaten</title>
-<meta name="description" content="Kuesioner Survei Kepuasan Masyarakat (SKM) pada Unit Layanan UPTD Gudang Farmasi Kabupaten">
+<title>Survei Kepuasan Masyarakat – UPTD Gudang Farmasi Kabupaten Banjarnegara</title>
+<meta name="description" content="Kuesioner Survei Kepuasan Masyarakat (SKM) pada Unit Layanan UPTD Gudang Farmasi Kabupaten Banjarnegara">
 <meta name="theme-color" content="#0f5c4d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,7 +189,7 @@ textarea.input{min-height:140px;resize:vertical}
       <span id="teksTahun">Survei Kepuasan Masyarakat</span>
     </span>
     <h1>Kuesioner Survei Kepuasan Masyarakat</h1>
-    <p id="teksInstansi">Pada Unit Layanan UPTD Gudang Farmasi Kabupaten</p>
+    <p id="teksInstansi">Pada Unit Layanan UPTD Gudang Farmasi Kabupaten Banjarnegara</p>
   </div>
 </header>
 
@@ -312,7 +312,7 @@ textarea.input{min-height:140px;resize:vertical}
     </section>
   </form>
 
-  <p class="kaki" id="teksKaki">UPTD Gudang Farmasi Kabupaten</p>
+  <p class="kaki" id="teksKaki">UPTD Gudang Farmasi Kabupaten Banjarnegara</p>
 </main>
 
 <div class="aksi" id="barAksi">
@@ -342,7 +342,7 @@ const PENGATURAN = {
   // Label kecil di atas judul. Sengaja tanpa tahun karena survei berjalan terus;
   // rekap per tahun diatur di Google Sheets (tab REKAP).
   LABEL: "Survei Kepuasan Masyarakat",
-  NAMA_INSTANSI: "Pada Unit Layanan UPTD Gudang Farmasi Kabupaten",
+  NAMA_INSTANSI: "Pada Unit Layanan UPTD Gudang Farmasi Kabupaten Banjarnegara",
 
   // 2) Daftar saran Jenis Layanan. Responden tetap bisa mengetik sendiri.
   //    Kosongkan ( [] ) kalau ingin kotak isian biasa.
@@ -406,7 +406,7 @@ let langkahAktif = 1;
 function bangun() {
   $("#teksTahun").textContent = PENGATURAN.LABEL;
   $("#teksInstansi").textContent = PENGATURAN.NAMA_INSTANSI;
-  $("#teksKaki").textContent = "Survei Kepuasan Masyarakat · UPTD Gudang Farmasi Kabupaten";
+  $("#teksKaki").textContent = "Survei Kepuasan Masyarakat · UPTD Gudang Farmasi Kabupaten Banjarnegara";
   if (!PENGATURAN.SCRIPT_URL) $("#catatanUji").classList.remove("sembunyi");
 
   // Jenis layanan
